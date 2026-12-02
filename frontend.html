@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Portal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 15% 10%, #e1eaff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 90%, #e4f4f1 0, transparent 36%),
+        #f7f8fc;
+    }
+
+    .card {
+      width: min(100%, 420px);
+      padding: 36px;
+      border: 1px solid #e8ebf2;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgb(29 44 75 / 10%);
+    }
+
+    .brand {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 24px;
+      place-items: center;
+      border-radius: 14px;
+      background: #eaf0ff;
+      color: #3859c7;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.5px; }
+    .subtitle { margin: 0 0 26px; color: #667085; line-height: 1.5; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 24px;
+      padding: 4px;
+      border-radius: 11px;
+      background: #f2f4f8;
+    }
+
+    .tab {
+      padding: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #667085;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: #fff;
+      color: #273f9c;
+      box-shadow: 0 1px 4px rgb(23 32 51 / 12%);
+    }
+
+    .field { margin-bottom: 17px; }
+    label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 650; }
+
+    input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d9deea;
+      border-radius: 9px;
+      outline: none;
+      color: inherit;
+      font: inherit;
+      transition: border-color 120ms, box-shadow 120ms;
+    }
+
+    input:focus {
+      border-color: #5874dc;
+      box-shadow: 0 0 0 3px rgb(88 116 220 / 15%);
+    }
+
+    .primary, .secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary { margin-top: 5px; background: #405ed0; color: #fff; }
+    .primary:hover { background: #334fb9; }
+    .secondary { margin-top: 10px; background: #eef1f7; color: #344054; }
+    .secondary:hover { background: #e4e8f0; }
+
+    .message {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: #b42318;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .message.success { color: #16794b; }
+    .notice { margin: 20px 0 0; color: #7a8497; font-size: 12px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand" aria-hidden="true">A</div>
+
+    <section id="auth-view">
+      <h1 id="page-title">Welcome back</h1>
+      <p class="subtitle" id="page-subtitle">Sign in to continue to your account.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true">Log in</button>
+        <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="primary" type="submit">Log in</button>
+      </form>
+
+      <form id="register-form" hidden>
+        <div class="field">
+          <label for="register-name">Full name</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="register-email">Email address</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="primary" type="submit">Create account</button>
+      </form>
+
+      <p class="message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="notice">Frontend demo only. Accounts exist in memory for this page session; use a secure backend for real authentication.</p>
+    </section>
+
+    <section id="account-view" hidden>
+      <h1>You're signed in</h1>
+      <p class="subtitle">Welcome, <span id="account-name"></span>.</p>
+      <button class="secondary" id="logout-button" type="button">Log out</button>
+    </section>
+  </main>
+
+  <script>
+    const accounts = new Map();
+    const authView = document.querySelector("#auth-view");
+    const accountView = document.querySelector("#account-view");
+    const loginTab = document.querySelector("#login-tab");
+    const registerTab = document.querySelector("#register-tab");
+    const loginForm = document.querySelector("#login-form");
+    const registerForm = document.querySelector("#register-form");
+    const authMessage = document.querySelector("#auth-message");
+    let activeTab = "login";
+
+    function showMessage(message, isSuccess = false) {
+      authMessage.textContent = message;
+      authMessage.classList.toggle("success", isSuccess);
+    }
+
+    function selectTab(tab) {
+      activeTab = tab;
+      const isLogin = tab === "login";
+      loginTab.setAttribute("aria-selected", String(isLogin));
+      registerTab.setAttribute("aria-selected", String(!isLogin));
+      loginForm.hidden = !isLogin;
+      registerForm.hidden = isLogin;
+      document.querySelector("#page-title").textContent = isLogin ? "Welcome back" : "Create your account";
+      document.querySelector("#page-subtitle").textContent = isLogin
+        ? "Sign in to continue to your account."
+        : "Get started by creating a new account.";
+      showMessage("");
+    }
+
+    function signIn(account) {
+      document.querySelector("#account-name").textContent = account.name;
+      authView.hidden = true;
+      accountView.hidden = false;
+    }
+
+    loginTab.addEventListener("click", () => selectTab("login"));
+    registerTab.addEventListener("click", () => selectTab("register"));
+
+    registerForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(registerForm);
+      const name = formData.get("name").trim();
+      const email = formData.get("email").trim().toLowerCase();
+      const password = formData.get("password");
+
+      if (accounts.has(email)) {
+        showMessage("An account with this email already exists.");
+        return;
+      }
+
+      const account = { name, password };
+      accounts.set(email, account);
+      registerForm.reset();
+      signIn(account);
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(loginForm);
+      const email = formData.get("email").trim().toLowerCase();
+      const account = accounts.get(email);
+
+      if (!account || account.password !== formData.get("password")) {
+        showMessage("Invalid email or password. Register an account first in this page session.");
+        return;
+      }
+
+      loginForm.reset();
+      signIn(account);
+    });
+
+    document.querySelector("#logout-button").addEventListener("click", () => {
+      accountView.hidden = true;
+      authView.hidden = false;
+      selectTab("login");
+    });
+  </script>
+</body>
+</html>
